@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casino Game Image Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">CSV → ONLINE IMAGE SEARCH</p>
+      <h1>Casino Game Image Finder</h1>
+      <p class="lead">
+        Upload a CSV, choose the game-name column, search online for thumbnail candidates,
+        review the results per game, then download the selected images with an updated CSV.
+      </p>
+    </div>
+  </header>
+
+  <section class="callout">
+    <strong>Search tip:</strong>
+    the extension automatically adds terms like <code>casino game thumbnail</code>.
+    You can also add a provider name such as <code>Pragmatic Play</code> or <code>PG Soft</code>
+    in the optional search suffix.
+  </section>
+
+  <div class="layout">
+    <aside class="panel settings">
+      <div class="step">
+        <span class="step-no">1</span>
+        <div>
+          <h2>Upload CSV</h2>
+          <p>Original row order is preserved.</p>
+        </div>
+      </div>
+
+      <label class="file-picker">
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+        <span>
+          <strong>Choose CSV</strong>
+          <small id="csvName">No file selected</small>
+        </span>
+      </label>
+
+      <label class="field">
+        <span>Game name column</span>
+        <select id="gameColumn" disabled>
+          <option value="">Upload a CSV first</option>
+        </select>
+      </label>
+
+      <div class="divider"></div>
+
+      <div class="step">
+        <span class="step-no">2</span>
+        <div>
+          <h2>Search settings</h2>
+          <p>Search each game online for image candidates.</p>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Search engine</span>
+        <select id="searchEngine">
+          <option value="bing" selected>Bing Images</option>
+          <option value="google">Google Images</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Search suffix</span>
+        <input id="searchSuffix" type="text" value="online casino game thumbnail">
+        <small>Example: <code>Pragmatic Play game thumbnail</code></small>
+      </label>
+
+      <label class="field">
+        <span>Candidate images per game</span>
+        <select id="candidateCount">
+          <option value="4">4</option>
+          <option value="6" selected>6</option>
+          <option value="8">8</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+
+      <label class="check">
+        <input id="safeFileNames" type="checkbox" checked>
+        <span>Rename downloaded image using game name</span>
+      </label>
+
+      <label class="check">
+        <input id="preferLandscape" type="checkbox" checked>
+        <span>Prefer landscape/square thumbnails</span>
+      </label>
+
+      <div class="divider"></div>
+
+      <div class="step">
+        <span class="step-no">3</span>
+        <div>
+          <h2>Output columns</h2>
+          <p>These are added to the exported CSV.</p>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Image filename column</span>
+        <input id="imageNameColumn" type="text" value="Image">
+      </label>
+
+      <label class="field">
+        <span>Image source URL column</span>
+        <input id="imageUrlColumn" type="text" value="Image Source URL">
+      </label>
+
+      <label class="field">
+        <span>Status column</span>
+        <input id="statusColumn" type="text" value="Image Search Status">
+      </label>
+
+      <button id="startBtn" class="btn primary full" disabled>Find Images</button>
+      <button id="stopBtn" class="btn danger-soft full" disabled>Stop Search</button>
+    </aside>
+
+    <section class="panel workspace">
+      <div class="workspace-head">
+        <div>
+          <p class="eyebrow">PREVIEW & SELECTION</p>
+          <h2>Game image results</h2>
+        </div>
+        <div class="toolbar">
+          <button id="autoSelectBtn" class="btn secondary" disabled>Auto-select First</button>
+          <button id="clearSelectionBtn" class="btn ghost" disabled>Clear Selections</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><strong id="statRows">0</strong><span>CSV games</span></div>
+        <div><strong id="statProcessed">0</strong><span>Processed</span></div>
+        <div><strong id="statSelected">0</strong><span>Selected</span></div>
+        <div><strong id="statMissing">0</strong><span>No results</span></div>
+      </div>
+
+      <div class="progress">
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <div id="progressText" class="progress-text">Ready.</div>
+      </div>
+
+      <div id="status" class="status info">Upload a CSV to begin.</div>
+
+      <div class="filters">
+        <input id="filterInput" type="search" placeholder="Filter game results…">
+        <select id="resultFilter">
+          <option value="all">All games</option>
+          <option value="selected">Selected only</option>
+          <option value="missing">No result only</option>
+        </select>
+      </div>
+
+      <div id="results" class="results empty">
+        <div class="empty-icon">🖼️</div>
+        <h3>No search results yet</h3>
+        <p>Candidate thumbnails will appear here grouped by CSV game name.</p>
+      </div>
+
+      <section class="download-box">
+        <div>
+          <h3>Final output</h3>
+          <p>
+            Download a ZIP containing selected images plus the updated CSV,
+            or export the CSV only.
+          </p>
+        </div>
+        <div class="download-actions">
+          <button id="downloadZipBtn" class="btn primary" disabled>Download All Images + CSV (.zip)</button>
+          <button id="downloadCsvBtn" class="btn secondary" disabled>Download Updated CSV</button>
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

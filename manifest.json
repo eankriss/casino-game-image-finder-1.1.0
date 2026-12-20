@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Casino Game Image Finder",
+  "version": "1.1.0",
+  "description": "Find online casino game thumbnails from CSV game names, preview candidates, select images, download them, and export an updated CSV.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://www.bing.com/*",
+    "https://www.google.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_title": "Casino Game Image Finder"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
